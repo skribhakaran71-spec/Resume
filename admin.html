@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | S KRIBHAKARAN Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="admin-login-page">
+    <div class="glass-card admin-login-card">
+      <a href="index.html" style="font-size: 0.85rem; color: var(--text-muted); display: inline-block; margin-bottom: 16px;">&larr; Back to Portfolio</a>
+      <h1 style="font-size: 1.5rem; margin-bottom: 6px;">Admin Login</h1>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 22px;">
+        Sign in to edit your portfolio content directly.
+      </p>
+
+      <div id="loginAlert"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminUsername">Username</label>
+          <input id="adminUsername" type="text" class="form-control" required placeholder="Enter username" autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <div class="password-wrap">
+            <input id="adminPassword" type="password" class="form-control" required placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" id="togglePasswordBtn" class="toggle-password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const session = await window.PortfolioAuth.getSession();
+      if (session) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const toggleBtn = document.getElementById('togglePasswordBtn');
+      const pwdInput = document.getElementById('adminPassword');
+      toggleBtn.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        toggleBtn.textContent = isPwd ? 'Hide' : 'Show';
+      });
+
+      const form = document.getElementById('adminLoginForm');
+      const alertBox = document.getElementById('loginAlert');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.innerHTML = '';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing in...';
+
+        const username = document.getElementById('adminUsername').value.trim();
+        const password = pwdInput.value;
+
+        const { error } = await window.PortfolioAuth.signIn(username, password);
+        if (error) {
+          alertBox.innerHTML = `<div class="alert alert-error">${error.message}</div>`;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In';
+        } else {
+          window.location.href = 'index.html';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S KRIBHAKARAN | Business Analyst &amp; Data Analyst Portfolio</title>
+  <meta name="description" content="Personal portfolio of S Kribhakaran — B.Tech Computer Science and Business Systems (CSBS) student at Thiagarajar College of Engineering, Madurai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">SK<span>.</span></a>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience &amp; Activities</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="admin.html" id="editOption">Edit</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Open to Business &amp; Data Analyst Opportunities</div>
+          <div id="heroEditContainer"></div>
+          <h1>Hi, I'm <span class="text-gradient" id="heroName">S KRIBHAKARAN</span></h1>
+          <p class="hero-role" id="heroRole">Business Analyst | Data Analyst | CSBS Student</p>
+          <p class="hero-tagline" id="heroTagline">
+            An enthusiastic Computer Science and Business Systems student passionate about transforming data into meaningful insights, understanding business problems and developing technology-driven solutions.
+          </p>
+          <div class="btn-group">
+            <a id="resumeDownloadLink" href="assets/resume/S_Kribhakaran_Resume.pdf" download="S_Kribhakaran_Resume.pdf" class="btn btn-primary">Download Resume</a>
+            <a href="#projects" class="btn btn-secondary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+        <div class="glass-card card-pad hero-snapshot-card">
+          <p class="section-label">Profile Snapshot</p>
+          <img class="hero-profile-photo" src="assets/images/profile-photo.jpg" alt="S Kribhakaran" />
+          <h3 style="margin-top: 4px; margin-bottom: 18px;">Business &amp; Analytics Focus</h3>
+          <div class="grid-2" style="gap: 12px;">
+            <div class="glass-card" style="padding: 14px;">
+              <p style="font-size: 0.75rem; color: var(--text-muted);">Primary Domain</p>
+              <p style="font-weight: 600; font-size: 0.9rem;">Data &amp; BI Analytics</p>
+            </div>
+            <div class="glass-card" style="padding: 14px;">
+              <p style="font-size: 0.75rem; color: var(--text-muted);">Core Interest</p>
+              <p style="font-weight: 600; font-size: 0.9rem;">Business Strategy</p>
+            </div>
+            <div class="glass-card" style="padding: 14px;">
+              <p style="font-size: 0.75rem; color: var(--text-muted);">Tech Stack</p>
+              <p style="font-weight: 600; font-size: 0.9rem;">Power BI, SQL, Python</p>
+            </div>
+            <div class="glass-card" style="padding: 14px;">
+              <p style="font-size: 0.75rem; color: var(--text-muted);">Academic CGPA</p>
+              <p style="font-weight: 600; font-size: 0.9rem;" id="snapshotCgpa">7.66 / 10</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Combining Business Strategy with <span class="text-gradient-accent">Analytical Thinking</span></h2>
+        <div id="aboutEditContainer"></div>
+        <div id="aboutContent" class="glass-card card-pad" style="display: grid; gap: 16px;"></div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <p class="section-label">Technical &amp; Business Skills</p>
+        <h2 class="section-title">Capabilities Across <span class="text-gradient-accent">Data, Tech &amp; Business</span></h2>
+        <div id="skillsEditContainer"></div>
+        <div id="skillsGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <p class="section-label">Featured Projects</p>
+        <h2 class="section-title">Applied <span class="text-gradient-accent">Analytics &amp; Engineering</span></h2>
+        <div id="projectsEditContainer"></div>
+        <div id="projectsGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <div class="container">
+        <p class="section-label">Academic Background</p>
+        <h2 class="section-title">Education &amp; <span class="text-gradient-accent">Certifications</span></h2>
+        <div class="grid-2">
+          <div class="glass-card card-pad">
+            <div id="educationEditContainer"></div>
+            <h3 id="eduDegree" style="font-size: 1.25rem;">B.Tech – Computer Science and Business Systems (CSBS)</h3>
+            <p id="eduInstitution" style="color: #a5b4fc; margin-top: 6px;">Thiagarajar College of Engineering, Madurai</p>
+            <p id="eduCgpa" style="margin-top: 8px; font-weight: 600;">CGPA: 7.66 / 10</p>
+            <p id="eduLocation" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Madurai, Tamil Nadu, India</p>
+            <div class="previous-education">
+              <article>
+                <h4>The Mother's High School</h4>
+                <p>Class X · CGPA: 8.8 · 2022</p>
+                <p>RamNagar, Hyderabad, Telangana 500020</p>
+              </article>
+              <article>
+                <h4>Narayana Junior College</h4>
+                <p>Class XII · Percentage: 93.1% · 2024</p>
+                <p>Vitalwadi, Himayatnagar, Hyderabad, Telangana 500029</p>
+              </article>
+            </div>
+          </div>
+          <div class="glass-card card-pad">
+            <div id="certsEditContainer"></div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 14px;">Certifications &amp; Achievements</h3>
+            <div id="certsList" style="display: grid; gap: 12px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Activities -->
+    <section id="experience">
+      <div class="container">
+        <p class="section-label">Leadership &amp; Extracurricular Activities</p>
+        <h2 class="section-title">Teamwork, Coordination &amp; <span class="text-gradient-accent">Campus Involvement</span></h2>
+        <div id="leadershipEditContainer"></div>
+        <div id="leadershipGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Let's <span class="text-gradient-accent">Connect &amp; Collaborate</span></h2>
+        <p style="color: var(--text-muted); margin-top: -24px; margin-bottom: 32px; max-width: 620px;">
+          Have an opportunity, project idea, or just want to connect? I'd love to hear from you. Let's create something meaningful together.
+        </p>
+        <div class="grid-2">
+          <div class="glass-card card-pad" style="display: grid; gap: 14px; align-content: start;">
+            <h3>Contact Details</h3>
+            <p>Email: <a id="contactEmailLink" href="mailto:skribhakaran71@gmail.com" style="color: #93c5fd;">skribhakaran71@gmail.com</a></p>
+            <p>Location: <span id="contactLocation">Dindigul, Tamil Nadu, India</span></p>
+            <p>LinkedIn: <a id="contactLinkedinLink" href="https://www.linkedin.com/in/kribh" target="_blank" rel="noopener noreferrer" style="color: #93c5fd;">linkedin.com/in/kribh</a></p>
+            <p>GitHub: <a id="contactGithubLink" href="https://github.com/kribha111" target="_blank" rel="noopener noreferrer" style="color: #93c5fd;">github.com/kribha111</a></p>
+          </div>
+          <div class="glass-card card-pad">
+            <div id="contactStatus"></div>
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="cName">Name</label>
+                <input id="cName" type="text" class="form-control" required placeholder="Your Name" />
+              </div>
+              <div class="form-group">
+                <label for="cEmail">Email</label>
+                <input id="cEmail" type="email" class="form-control" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="cSubject">Subject</label>
+                <input id="cSubject" type="text" class="form-control" required placeholder="Opportunity / Inquiry" />
+              </div>
+              <div class="form-group">
+                <label for="cMessage">Message</label>
+                <textarea id="cMessage" rows="4" class="form-control" required placeholder="Write your message here..."></textarea>
+              </div>
+              <button type="submit" id="contactSubmitBtn" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p style="font-size: 0.85rem; color: var(--text-muted);">&copy; <span id="year"></span> S KRIBHAKARAN. All rights reserved.</p>
+      <a href="#home" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.8rem;">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Admin Toolbar (hidden unless logged in) -->
+  <div id="adminToolbar" class="admin-toolbar" style="display: none;">
+    <span style="font-size: 0.75rem; color: #a5b4fc; font-weight: 700;">Admin</span>
+    <button type="button" id="toggleEditModeBtn" class="btn-edit-off">Edit Mode: OFF</button>
+    <button type="button" id="logoutBtn" class="btn-logout">Logout</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
